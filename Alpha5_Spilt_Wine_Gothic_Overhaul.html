@@ -1231,6 +1231,16 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
       .enemy-illustration { width:42px; height:38px; }
     }
 
+  
+    /* Specialist card sigils: Joker, Red Ace and Mystery receive unique focal art. */
+    .specialist-illustration { width:46px; height:46px; margin:0 auto 2px; filter:drop-shadow(0 3px 3px rgba(0,0,0,.58)); }
+    .specialist-illustration svg { width:100%; height:100%; display:block; overflow:visible; }
+    .specialist-joker { background:radial-gradient(ellipse,rgba(135,35,42,.2),transparent 72%); }
+    .specialist-ace { width:42px; height:44px; }
+    .specialist-mystery { background:radial-gradient(ellipse,rgba(102,59,130,.2),transparent 72%); }
+    .special-card .card-center .specialist-illustration + .card-label { margin-top:0; }
+    @media(max-width:390px) { .specialist-illustration { width:39px;height:39px; } }
+
   </style>
 </head>
 <body>
@@ -2051,6 +2061,15 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
       return '';
     }
 
+    function specialistIllustration(kind) {
+      const art = {
+        joker: `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="impGold" x2="1" y2="1"><stop stop-color="#f4d78c"/><stop offset=".5" stop-color="#9c672f"/><stop offset="1" stop-color="#392019"/></linearGradient></defs><path d="M19 39 8 13 36 25 50 12 64 25 92 13 81 42 86 70 66 89 34 89 14 68Z" fill="#26121b" stroke="url(#impGold)" stroke-width="4"/><path d="M27 47 43 43 50 53 57 43 73 47 68 69 50 79 32 69Z" fill="#8b2630" stroke="#e1b76a" stroke-width="2"/><path d="m34 52 10 3-9 5Zm32 0-10 3 9 5Z" fill="#ffe49a"/><path d="M42 70 50 64 58 70 50 78Z" fill="#e8c47b"/><path d="M18 30 7 45 22 44M82 30 93 45 78 44" fill="none" stroke="#d6ad65" stroke-width="4"/></svg>`,
+        ace: `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="aceRuby" x2="1" y2="1"><stop stop-color="#ffb1a0"/><stop offset=".4" stop-color="#b51f31"/><stop offset="1" stop-color="#420d1c"/></linearGradient></defs><path d="M50 86S9 59 13 34C16 12 42 12 50 31 59 11 85 12 88 34 92 59 50 86 50 86Z" fill="url(#aceRuby)" stroke="#6c342b" stroke-width="4"/><path d="M28 34Q34 21 44 35" fill="none" stroke="#ffe0bd" stroke-width="5" stroke-linecap="round" opacity=".75"/><path d="M50 32 50 72" stroke="#f2c27c" stroke-width="2" opacity=".5"/></svg>`,
+        mystery: `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="mysteryEye"><stop stop-color="#e8d59a"/><stop offset=".45" stop-color="#754c8b"/><stop offset="1" stop-color="#24112e"/></radialGradient></defs><path d="M50 7 62 25 85 20 79 43 94 58 72 68 70 91 50 80 30 91 28 68 6 58 21 43 15 20 38 25Z" fill="#281631" stroke="#bd9b68" stroke-width="3"/><path d="M17 50Q50 14 83 50Q50 86 17 50Z" fill="#110d18" stroke="#d8b778" stroke-width="3"/><ellipse cx="50" cy="50" rx="12" ry="17" fill="url(#mysteryEye)"/><ellipse cx="50" cy="50" rx="4" ry="13" fill="#160f20"/><circle cx="54" cy="44" r="3" fill="#fff0c6"/></svg>`
+      };
+      return `<div class="card-illustration specialist-illustration specialist-${kind}">${art[kind] || art.mystery}</div>`;
+    }
+
     // ---------- CARD RENDERING ----------
     function createCardElement(card, opts = {}) {
       const el = document.createElement('div');
@@ -2112,7 +2131,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
         el.innerHTML = `
           <div class="card-corner"><span>★</span><span>JK</span></div>
           <div class="card-center">
-            <div class="card-suit-big">🃏</div>
+            ${specialistIllustration('joker')}
             <div class="card-label">JOKER</div>
           </div>
           <div class="card-bottom"><span>60/50 HP</span></div>
@@ -2122,7 +2141,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
         el.innerHTML = `
           <div class="card-corner"><span>A♥</span></div>
           <div class="card-center">
-            <div class="card-suit-big">♥</div>
+            ${specialistIllustration('ace')}
             <div class="card-label">RED ACE</div>
           </div>
           <div class="card-bottom"><span>+10 HP</span></div>
@@ -2132,7 +2151,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
         el.innerHTML = `
           <div class="card-corner"><span>?</span></div>
           <div class="card-center">
-            <div class="card-suit-big" style="color:#6a1b9a;">?</div>
+            ${specialistIllustration('mystery')}
             <div class="card-label">MYSTERY</div>
           </div>
           <div class="card-bottom"><span>TAP</span></div>
