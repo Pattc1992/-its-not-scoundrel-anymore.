@@ -2041,21 +2041,21 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
         const rank = Math.max(1, Math.min(10, Number(card.maxHp) || 1));
         const beast = rank <= 2 ? 'bat' : rank <= 3 ? 'serpent' : rank <= 4 ? 'wolf' : rank <= 5 ? 'crawler' : rank <= 6 ? 'goblin' : rank <= 7 ? 'raven' : rank <= 8 ? 'ghoul' : rank <= 9 ? 'spider' : 'gargoyle';
         const silhouettes = {
-          bat: '<path d="M8 34 4 12 29 29 50 17 71 29 96 12 92 38 76 77 50 89 24 77Z"/>',
-          serpent: '<path d="M20 83Q4 58 25 43Q45 28 70 44Q91 57 76 72Q63 85 45 70Q32 58 45 48Q56 39 66 51Q57 37 39 44Q18 53 36 74L28 91Z"/>',
-          wolf: '<path d="M15 39 24 8 43 29 57 29 77 8 87 41 80 74 64 91 36 91 20 72Z"/>',
-          crawler: '<path d="M50 26 65 34 75 49 92 44 82 61 94 77 70 73 59 91 49 72 29 88 33 66 8 60 31 48 23 29Z"/>',
-          goblin: '<path d="M16 31 4 13 35 25 50 13 65 25 96 13 84 37 79 78 64 91 34 91 19 77Z"/>',
-          raven: '<path d="M16 25 43 35 77 17 69 43 93 48 69 59 52 91 40 62 12 75 29 50Z"/>',
-          ghoul: '<path d="M20 30 35 9 47 28 58 8 72 31 87 20 81 67 66 91 34 91 18 67Z"/>',
-          spider: '<path d="M50 31 64 39 84 23 77 46 98 57 76 63 87 88 62 74 50 96 38 74 13 88 24 63 2 57 23 46 16 23 36 39Z"/>',
-          gargoyle: '<path d="M12 34 8 8 36 27 50 12 64 27 92 8 88 40 79 75 64 91 36 91 21 75Z"/>'
+          bat: 'M8 34 4 12 29 29 50 17 71 29 96 12 92 38 76 77 50 89 24 77Z',
+          serpent: 'M20 83Q4 58 25 43Q45 28 70 44Q91 57 76 72Q63 85 45 70Q32 58 45 48Q56 39 66 51Q57 37 39 44Q18 53 36 74L28 91Z',
+          wolf: 'M15 39 24 8 43 29 57 29 77 8 87 41 80 74 64 91 36 91 20 72Z',
+          crawler: 'M50 26 65 34 75 49 92 44 82 61 94 77 70 73 59 91 49 72 29 88 33 66 8 60 31 48 23 29Z',
+          goblin: 'M16 31 4 13 35 25 50 13 65 25 96 13 84 37 79 78 64 91 34 91 19 77Z',
+          raven: 'M16 25 43 35 77 17 69 43 93 48 69 59 52 91 40 62 12 75 29 50Z',
+          ghoul: 'M20 30 35 9 47 28 58 8 72 31 87 20 81 67 66 91 34 91 18 67Z',
+          spider: 'M50 31 64 39 84 23 77 46 98 57 76 63 87 88 62 74 50 96 38 74 13 88 24 63 2 57 23 46 16 23 36 39Z',
+          gargoyle: 'M12 34 8 8 36 27 50 12 64 27 92 8 88 40 79 75 64 91 36 91 21 75Z'
         };
         const eyePair = beast === 'spider' ? '<circle cx="40" cy="54" r="5"/><circle cx="60" cy="54" r="5"/>' : '<path d="m33 52 12 3-10 5Zm34 0-12 3 10 5Z"/>';
         return `<div class="card-illustration enemy-illustration beast-${beast}" aria-hidden="true">
           <svg viewBox="0 0 100 100" role="img">
             <defs><linearGradient id="beastMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d0b889"/><stop offset=".48" stop-color="#51413b"/><stop offset="1" stop-color="#130d12"/></linearGradient><radialGradient id="beastGlow"><stop stop-color="#f3c36a"/><stop offset="1" stop-color="#7b1e22"/></radialGradient></defs>
-            ${silhouettes[beast]} fill="url(#beastMetal)" stroke="#24171a" stroke-width="3" stroke-linejoin="round"/>
+            <path d="${silhouettes[beast]}" fill="url(#beastMetal)" stroke="#24171a" stroke-width="3" stroke-linejoin="round"/>
             <path d="M23 52 39 43 49 51 60 43 78 54 68 70 50 79 31 69Z" fill="#171116" stroke="#a58a66" stroke-width="2"/>
             <g fill="url(#beastGlow)">${eyePair}</g>
             <path d="m42 68 8 7 8-7" fill="none" stroke="#d0b889" stroke-width="3" stroke-linecap="round"/>
