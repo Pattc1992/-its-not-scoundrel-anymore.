@@ -1232,13 +1232,14 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
     .beast-spider .enemy-art-frame { background-position:50% 100%; }
     .beast-gargoyle .enemy-art-frame { background-position:100% 100%; }
     .beast-caption { position:absolute; z-index:2; bottom:0; left:0; right:0; padding:5px 0 2px; color:#f0dfbd; background:linear-gradient(transparent,rgba(15,8,11,.9)); font:700 5px/1 var(--font-gothic-display,Georgia,serif); letter-spacing:.8px; text-align:center; text-shadow:0 1px 2px #000; }
-    .weapon-illustration { width:43px; height:46px; background:radial-gradient(ellipse,rgba(182,145,75,.2),transparent 70%); }
-    .potion-illustration { width:43px; height:46px; background:radial-gradient(ellipse,rgba(142,32,40,.18),transparent 70%); }
+    .weapon-illustration,.potion-illustration { width:50px; height:52px; border:1px solid rgba(171,137,83,.78); border-radius:5px; overflow:hidden; background:radial-gradient(ellipse,rgba(182,145,75,.2),rgba(26,17,18,.22) 72%); box-shadow:0 2px 7px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,232,190,.18); flex:0 0 auto; }
+    .weapon-illustration svg,.potion-illustration svg { width:100%; height:100%; display:block; padding:1px; }
     .card-center .card-illustration + .card-suit-big { font-size:10px; line-height:1; margin-top:0; }
     .card-center .card-illustration ~ .card-label { font-size:7px; letter-spacing:.8px; }
     @media (max-width:390px) {
       .card-illustration { width:37px; height:38px; }
       .enemy-illustration { width:49px; height:49px; }
+      .weapon-illustration,.potion-illustration { width:46px; height:48px; }
     }
 
   
@@ -2055,14 +2056,83 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
           <span class="beast-caption">${beast.toUpperCase()}</span>
         </div>`;
       }
-      if (card.kind === 'weapon') return `<div class="card-illustration weapon-illustration" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><defs><linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4d5"/><stop offset=".42" stop-color="#9e9b91"/><stop offset="1" stop-color="#34343a"/></linearGradient></defs>
-        <path d="M69 9 82 21 39 70 29 60Z" fill="url(#blade)" stroke="#473b31" stroke-width="2"/><path d="m26 57 18 18-7 8-18-18Z" fill="#9c6b32" stroke="#39271d" stroke-width="3"/><path d="m14 70 16 16-8 8L6 78Z" fill="#34221d" stroke="#c29a56" stroke-width="2"/><path d="m73 14 10 10" stroke="#fff8df" stroke-width="3"/></svg>
-      </div>`;
-      if (card.kind === 'potion') return `<div class="card-illustration potion-illustration" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><defs><linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5b171e"/><stop offset=".38" stop-color="#e4a05b"/><stop offset=".65" stop-color="#8b202a"/><stop offset="1" stop-color="#2a1019"/></linearGradient></defs>
-        <path d="M39 9h22v17l8 10v43q0 12-12 12H43q-12 0-12-12V36l8-10Z" fill="url(#glass)" stroke="#4b3028" stroke-width="4"/><path d="M39 9h22v9H39Z" fill="#c6a36a" stroke="#4b3028" stroke-width="3"/><path d="M34 58q16-9 34 0v20q0 8-9 8H43q-9 0-9-8Z" fill="#d64b37" opacity=".8"/><path d="m43 39 6-7" stroke="#fff0c7" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M48 5h5" stroke="#f2d49b" stroke-width="3"/></svg>
-      </div>`;
+      if (card.kind === 'weapon') {
+        const value = Number(card.baseVal) || 4;
+        const grade = value >= 9 ? 'relic' : value >= 7 ? 'fine' : 'field';
+        const artId = `weaponBlade${card.id}`;
+        const bladePath = grade === 'relic'
+          ? 'M50 4 L65 38 L57 67 L50 77 L43 67 L35 38 Z'
+          : grade === 'fine'
+            ? 'M50 7 L62 38 L56 67 L50 75 L44 67 L38 38 Z'
+            : 'M50 10 L60 39 L55 66 L50 73 L45 66 L40 39 Z';
+        const guardPath = grade === 'relic'
+          ? 'M19 63 Q29 69 40 65 L50 60 L60 65 Q71 69 81 63 L76 73 Q64 77 50 70 Q36 77 24 73 Z'
+          : grade === 'fine'
+            ? 'M23 65 Q36 71 50 65 Q64 71 77 65 L72 74 Q61 76 50 71 Q39 76 28 74 Z'
+            : 'M28 65 Q39 69 50 65 Q61 69 72 65 L68 72 Q58 74 50 70 Q42 74 32 72 Z';
+        const gemColor = grade === 'relic' ? '#d94b50' : grade === 'fine' ? '#d5ad58' : '#876d48';
+        return `<div class="card-illustration weapon-illustration weapon-${grade}" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="${artId}" x1="0" y1="0" x2="1" y2="0">
+                <stop stop-color="#34343a"/><stop offset=".2" stop-color="#c7c8c2"/>
+                <stop offset=".48" stop-color="#fff8df"/><stop offset=".72" stop-color="#9c9d99"/>
+                <stop offset="1" stop-color="#292a31"/>
+              </linearGradient>
+              <linearGradient id="grip${card.id}" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#4a1d20"/><stop offset=".5" stop-color="#9a5038"/><stop offset="1" stop-color="#2a1519"/>
+              </linearGradient>
+              <radialGradient id="gem${card.id}"><stop stop-color="#fff0c2"/><stop offset=".35" stop-color="${gemColor}"/><stop offset="1" stop-color="#32151b"/></radialGradient>
+            </defs>
+            <path d="${bladePath}" fill="url(#${artId})" stroke="#4a4038" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M50 11 L52 57" fill="none" stroke="#fff9e8" stroke-width="1.4" opacity=".9"/>
+            <path d="M46 25 L50 47 L54 25" fill="none" stroke="#756e67" stroke-width="1" opacity=".65"/>
+            <path d="${guardPath}" fill="#9b743e" stroke="#33241e" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M23 67 Q34 72 42 68 M77 67 Q66 72 58 68" fill="none" stroke="#e5c27a" stroke-width="1.4"/>
+            <path d="M45 69 L55 69 L58 86 L50 93 L42 86 Z" fill="url(#grip${card.id})" stroke="#32201d" stroke-width="2"/>
+            <path d="M46 73 L54 81 M45 79 L55 87" fill="none" stroke="#c29b62" stroke-width="2"/>
+            <path d="M43 87 L57 87" stroke="#d7b879" stroke-width="3" stroke-linecap="round"/>
+            <path d="M50 92 L43 97 L50 99 L57 97 Z" fill="#745232" stroke="#2b1c19" stroke-width="1.5"/>
+            <path d="M44 68 L50 61 L56 68 Z" fill="url(#gem${card.id})" stroke="#3b2521" stroke-width="1.5"/>
+            <path d="M50 5 L50 14" stroke="#fff8df" stroke-width="1.2" opacity=".65"/>
+          </svg>
+        </div>`;
+      }
+      if (card.kind === 'potion') {
+        const artId = `potionGlass${card.id}`;
+        const liquidId = `potionLiquid${card.id}`;
+        const glow = Number(card.val) >= 9 ? '#e66b43' : Number(card.val) >= 7 ? '#c9473c' : '#9b2530';
+        return `<div class="card-illustration potion-illustration" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="${artId}" x1="0" y1="0" x2="1" y2="0">
+                <stop stop-color="#32141d"/><stop offset=".22" stop-color="#b8a28a"/>
+                <stop offset=".43" stop-color="#fff0cf"/><stop offset=".62" stop-color="#7f2630"/>
+                <stop offset="1" stop-color="#24121a"/>
+              </linearGradient>
+              <linearGradient id="${liquidId}" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#ffba72"/><stop offset=".4" stop-color="${glow}"/>
+                <stop offset="1" stop-color="#501321"/>
+              </linearGradient>
+            </defs>
+            <path d="M39 8 H61 V25 L69 36 Q73 40 73 47 V78 Q73 92 59 92 H41 Q27 92 27 78 V47 Q27 40 31 36 L39 25 Z"
+              fill="url(#${artId})" stroke="#4a3026" stroke-width="3"/>
+            <path d="M35 54 Q50 48 65 54 V78 Q65 86 57 86 H43 Q35 86 35 78 Z"
+              fill="url(#${liquidId})" opacity=".96"/>
+            <path d="M35 54 Q50 48 65 54" fill="none" stroke="#ffcf89" stroke-width="2" opacity=".8"/>
+            <path d="M40 9 H60 V22 H40 Z" fill="#68402c" stroke="#2e1d19" stroke-width="2"/>
+            <path d="M37 6 H63 V13 H37 Z" fill="#c5a66d" stroke="#513921" stroke-width="2"/>
+            <path d="M39 4 H61" stroke="#f5d99e" stroke-width="2" stroke-linecap="round"/>
+            <path d="M34 40 Q28 50 31 70" fill="none" stroke="#fff0cf" stroke-width="3" stroke-linecap="round" opacity=".72"/>
+            <path d="M64 43 Q69 57 66 73" fill="none" stroke="#f9d9ac" stroke-width="1.5" opacity=".55"/>
+            <path d="M45 63 Q50 59 55 63 Q50 70 45 63 Z" fill="#ffd58d" opacity=".7"/>
+            <circle cx="43" cy="76" r="2" fill="#ffd58d" opacity=".75"/>
+            <circle cx="57" cy="72" r="1.7" fill="#ffd58d" opacity=".7"/>
+            <path d="M46 33 Q50 29 54 33" fill="none" stroke="#f8e4bd" stroke-width="1.5" opacity=".7"/>
+            <path d="M45 92 H55" stroke="#d1b17a" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>`;
+      }
       return '';
     }
 
