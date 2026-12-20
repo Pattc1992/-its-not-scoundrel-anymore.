@@ -1096,6 +1096,34 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
       .zone-header, .section-banner { letter-spacing: .045em; }
     }
 
+  
+    /* ALPHA 2 — environment specialist pass: layered worn velvet. */
+    html, body {
+      background-color: #21050b;
+      background-image:
+        radial-gradient(ellipse at 48% 18%, rgba(191,75,91,.25) 0%, transparent 43%),
+        radial-gradient(ellipse at 12% 82%, rgba(100,12,30,.22) 0%, transparent 38%),
+        radial-gradient(ellipse at 92% 70%, rgba(7,0,3,.55) 0%, transparent 46%),
+        repeating-linear-gradient(103deg, rgba(255,220,220,.025) 0 1px, rgba(0,0,0,.065) 2px 4px, transparent 5px 9px),
+        repeating-linear-gradient(7deg, rgba(255,255,255,.018) 0 1px, transparent 2px 6px),
+        linear-gradient(145deg,#641827 0%,#3a0b16 36%,#24050d 72%,#160208 100%);
+      background-blend-mode:screen,screen,multiply,soft-light,soft-light,normal;
+      background-attachment:fixed;
+    }
+    body::before {
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      opacity:.32;
+      background:
+        radial-gradient(ellipse at 50% 0%, transparent 30%, rgba(0,0,0,.32) 100%),
+        repeating-linear-gradient(88deg,transparent 0 34px,rgba(0,0,0,.08) 35px,transparent 39px);
+      mix-blend-mode:multiply;
+    }
+    body > * { position:relative; }
+
   </style>
 </head>
 <body>
