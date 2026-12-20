@@ -1,0 +1,48 @@
+name: Alpha 2 validation
+
+on:
+  push:
+    branches: [alpha-2-development]
+  pull_request:
+    branches: [alpha-2-development]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Extract and syntax-check embedded JavaScript
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("Alpha5_Spilt_Wine_Gothic_Overhaul.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\\b[^>]*>([\\s\\S]*?)</script\\s*>", html, re.I)
+          if not scripts:
+              raise SystemExit("No embedded JavaScript block found.")
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one script block, found {len(scripts)}.")
+          Path("/tmp/scoundrel-alpha2.js").write_text(scripts[0], encoding="utf-8")
+          print(f"Extracted {len(scripts[0])} characters of JavaScript.")
+          PY
+          node --check /tmp/scoundrel-alpha2.js
+
+      - name: Check required document structure
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("Alpha5_Spilt_Wine_Gothic_Overhaul.html").read_text(encoding="utf-8")
+          required = ["<!DOCTYPE html>", "<html", "<head>", "</head>", "<body", "</body>", "</html>"]
+          missing = [token for token in required if token.lower() not in html.lower()]
+          if missing:
+              raise SystemExit("Missing document structure: " + ", ".join(missing))
+          print("Required HTML document structure is present.")
+          PY
