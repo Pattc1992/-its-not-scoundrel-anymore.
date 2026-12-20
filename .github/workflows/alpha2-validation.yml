@@ -46,3 +46,35 @@ jobs:
               raise SystemExit("Missing document structure: " + ", ".join(missing))
           print("Required HTML document structure is present.")
           PY
+
+      - name: Validate embedded enemy artwork atlas
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64
+          import re
+
+          html = Path("Alpha5_Spilt_Wine_Gothic_Overhaul.html").read_text(encoding="utf-8")
+          matches = re.findall(r"data:image/webp;base64,([A-Za-z0-9+/=]+)", html)
+          if len(matches) != 1:
+              raise SystemExit(f"Expected one embedded WebP atlas, found {len(matches)}.")
+
+          try:
+              image = base64.b64decode(matches[0], validate=True)
+          except Exception as error:
+              raise SystemExit(f"Embedded artwork is not valid base64: {error}")
+
+          if len(image) < 5000 or image[:4] != b"RIFF" or image[8:12] != b"WEBP":
+              raise SystemExit("Embedded artwork failed the WebP signature/size check.")
+
+          for species in ("bat", "serpent", "wolf", "crawler", "goblin", "raven", "ghoul", "spider", "gargoyle"):
+              selector = f".beast-{species} .enemy-art-frame"
+              if selector not in html:
+                  raise SystemExit(f"Missing enemy-art mapping: {species}")
+
+          for marker in ("weaponBlade", "potionLiquid", "weapon-relic", "weapon-fine", "weapon-field"):
+              if marker not in html:
+                  raise SystemExit(f"Missing item artwork hook: {marker}")
+
+          print(f"Validated {len(image)} bytes of embedded WebP artwork and all enemy/item art hooks.")
+          PY
