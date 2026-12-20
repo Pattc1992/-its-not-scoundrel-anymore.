@@ -72,7 +72,7 @@ jobs:
               if selector not in html:
                   raise SystemExit(f"Missing enemy-art mapping: {species}")
 
-          for marker in ("weaponBlade", "potionLiquid", "weapon-\\u0024{grade}", "const grade = value >= 9 ? 'relic' : value >= 7 ? 'fine' : 'field';"):
+          for marker in ("weaponBlade", "potionLiquid", "weapon-${grade}", "const grade = value >= 9 ? 'relic' : value >= 7 ? 'fine' : 'field';"):
               if marker not in html:
                   raise SystemExit(f"Missing item artwork hook: {marker}")
 
