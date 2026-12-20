@@ -1216,6 +1216,21 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
       text-shadow:0 1px rgba(255,255,255,.65);
     }
 
+  
+    /* Illustrated card faces: scalable inline vector art, kept local for offline play. */
+    .card-illustration { width:42px; height:43px; display:grid; place-items:center; margin:0 auto 1px; position:relative; }
+    .card-illustration svg { width:100%; height:100%; overflow:visible; filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)); }
+    .enemy-illustration { width:48px; height:43px; border-radius:50% 50% 42% 42%; background:radial-gradient(ellipse,rgba(105,40,37,.24),transparent 72%); }
+    .beast-caption { position:absolute; bottom:-3px; left:0; right:0; color:#72533b; font:700 5px/1 var(--font-gothic-display,Georgia,serif); letter-spacing:1px; text-align:center; }
+    .weapon-illustration { width:43px; height:46px; background:radial-gradient(ellipse,rgba(182,145,75,.2),transparent 70%); }
+    .potion-illustration { width:43px; height:46px; background:radial-gradient(ellipse,rgba(142,32,40,.18),transparent 70%); }
+    .card-center .card-illustration + .card-suit-big { font-size:10px; line-height:1; margin-top:0; }
+    .card-center .card-illustration ~ .card-label { font-size:7px; letter-spacing:.8px; }
+    @media (max-width:390px) {
+      .card-illustration { width:37px; height:38px; }
+      .enemy-illustration { width:42px; height:38px; }
+    }
+
   </style>
 </head>
 <body>
@@ -2010,6 +2025,32 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
       return `<img class="court-art" src="${src}" alt="Traditional ${rankName} of ${suitSlug}" loading="eager" draggable="false" onerror="this.style.display='none';this.parentElement.dataset.rank='${rankName.toUpperCase()}';this.parentElement.dataset.suit='${suit}';this.parentElement.classList.add('court-art-fallback')">`;
     }
 
+    // ---------- INLINE CARD ILLUSTRATIONS (NO EXTERNAL ASSET DEPENDENCY) ----------
+    function cardIllustration(card) {
+      if (card.kind === 'enemy') {
+        const rank = Math.max(1, Math.min(10, Number(card.maxHp) || 1));
+        const beast = rank <= 2 ? 'bat' : rank <= 3 ? 'serpent' : rank <= 4 ? 'wolf' : rank <= 5 ? 'crawler' : rank <= 6 ? 'goblin' : rank <= 7 ? 'raven' : rank <= 8 ? 'ghoul' : rank <= 9 ? 'spider' : 'gargoyle';
+        return `<div class="card-illustration enemy-illustration beast-${beast}" aria-hidden="true">
+          <svg viewBox="0 0 100 100" role="img">
+            <defs><linearGradient id="beastMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d0b889"/><stop offset=".48" stop-color="#51413b"/><stop offset="1" stop-color="#130d12"/></linearGradient><radialGradient id="beastGlow"><stop stop-color="#f3c36a"/><stop offset="1" stop-color="#7b1e22"/></radialGradient></defs>
+            <path d="M8 38 25 16 38 31 50 10 63 31 78 15 92 42 80 75 66 88 34 88 18 70Z" fill="url(#beastMetal)" stroke="#24171a" stroke-width="3"/>
+            <path d="M23 52 39 43 49 51 60 43 78 54 68 70 50 79 31 69Z" fill="#171116" stroke="#a58a66" stroke-width="2"/>
+            <path d="m33 52 12 3-10 5Zm34 0-12 3 10 5Z" fill="url(#beastGlow)"/>
+            <path d="m42 68 8 7 8-7" fill="none" stroke="#d0b889" stroke-width="3" stroke-linecap="round"/>
+            <path d="M17 73 5 91 28 84M82 72 96 91 72 84" fill="none" stroke="#6c4b43" stroke-width="5" stroke-linecap="round"/>
+          </svg><span class="beast-caption">${beast.toUpperCase()}</span></div>`;
+      }
+      if (card.kind === 'weapon') return `<div class="card-illustration weapon-illustration" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4d5"/><stop offset=".42" stop-color="#9e9b91"/><stop offset="1" stop-color="#34343a"/></linearGradient></defs>
+        <path d="M69 9 82 21 39 70 29 60Z" fill="url(#blade)" stroke="#473b31" stroke-width="2"/><path d="m26 57 18 18-7 8-18-18Z" fill="#9c6b32" stroke="#39271d" stroke-width="3"/><path d="m14 70 16 16-8 8L6 78Z" fill="#34221d" stroke="#c29a56" stroke-width="2"/><path d="m73 14 10 10" stroke="#fff8df" stroke-width="3"/></svg>
+      </div>`;
+      if (card.kind === 'potion') return `<div class="card-illustration potion-illustration" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5b171e"/><stop offset=".38" stop-color="#e4a05b"/><stop offset=".65" stop-color="#8b202a"/><stop offset="1" stop-color="#2a1019"/></linearGradient></defs>
+        <path d="M39 9h22v17l8 10v43q0 12-12 12H43q-12 0-12-12V36l8-10Z" fill="url(#glass)" stroke="#4b3028" stroke-width="4"/><path d="M39 9h22v9H39Z" fill="#c6a36a" stroke="#4b3028" stroke-width="3"/><path d="M34 58q16-9 34 0v20q0 8-9 8H43q-9 0-9-8Z" fill="#d64b37" opacity=".8"/><path d="m43 39 6-7" stroke="#fff0c7" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M48 5h5" stroke="#f2d49b" stroke-width="3"/></svg>
+      </div>`;
+      return '';
+    }
+
     // ---------- CARD RENDERING ----------
     function createCardElement(card, opts = {}) {
       const el = document.createElement('div');
@@ -2024,6 +2065,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
             <span class="badge ${card.tier === 'medium' ? 'badge-med' : 'badge-easy'}">${card.tier === 'medium' ? 'MED' : 'EZ'}</span>
           </div>
           <div class="card-center">
+            ${cardIllustration(card)}
             <div class="card-suit-big">${card.suit}</div>
             ${card.trait === 'IRON' ? '<span class="badge badge-iron">IRON -2</span>' : ''}
             ${card.trait === 'BRUTAL' ? `<span class="badge ${enraged ? 'badge-enraged' : 'badge-brutal'}">${enraged ? 'BRUTAL +2' : 'BRUTAL'}</span>` : ''}
@@ -2039,7 +2081,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
           <div class="dur-circle">${card.dur}</div>
           <div class="card-corner"><span>${card.baseVal}♦</span></div>
           <div class="card-center">
-            <div class="card-suit-big">♦</div>
+            ${cardIllustration(card)}
             <div class="card-label">WEAPON</div>
           </div>
           <div class="card-bottom"><span>DMG ${card.baseVal}</span></div>
@@ -2049,7 +2091,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
         el.innerHTML = `
           <div class="card-corner"><span>${card.val}♥</span></div>
           <div class="card-center">
-            <div class="card-suit-big">♥</div>
+            ${cardIllustration(card)}
             <div class="card-label">POTION</div>
           </div>
           <div class="card-bottom"><span>+${card.val} HP</span></div>
