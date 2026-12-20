@@ -53,3 +53,20 @@ These are coordinated specialist workstreams, not independent background agents.
 - Typography is visibly different and remains readable at phone size.
 - No overflow, clipped controls or blocked touch interactions.
 - Visual changes do not cause measurable, unacceptable mobile performance regressions.
+
+## Implementation record — Alpha 2
+
+### Completed visual work
+- Typography uses Cinzel for display headings and Source Serif 4 for readable interface text, with local fallback fonts.
+- The environment treatment layers burgundy gradients, velvet-like texture, highlights and vignette effects.
+- Card construction adds parchment shading, worn edges, layered card backs and gold detailing.
+- Specialist cards have distinct Joker, Red Ace and Mystery illustrations.
+- Enemy cards use a compact embedded 3×3 WebP atlas for nine creature portraits. The atlas remains inside the HTML so the game can still be distributed as a single file.
+- Weapon cards use three visual grades based on their existing printed damage value; potion cards use a more detailed shaded healing-vial illustration.
+- Court-card art continues to use standard J/Q/K playing-card artwork from Wikimedia Commons, with a local text fallback if those images cannot load.
+
+### Validation and remaining checks
+- GitHub Actions extracts the embedded JavaScript and runs `node --check`.
+- The workflow checks basic HTML document structure and validates the embedded WebP atlas signature, base64 data and creature/item art hooks.
+- Automated checks do not replace a real browser test. The latest visual changes still need a fresh Android/mobile playtest for image sizing, clipping, touch behavior and performance.
+- Gameplay values and rules were not changed during these visual artwork passes.
