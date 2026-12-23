@@ -1292,6 +1292,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
       .asset-card-art { max-height:100%; }
     }
 
+
+    /* Static review build: deliberately suppress every transition and animation. */
+    *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    .icon-btn img { width:19px; height:19px; object-fit:contain; display:block; }
+
   </style>
 </head>
 <body>
@@ -1306,9 +1311,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
         </div>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" id="tutToggleBtn" title="Tutorial">?</button>
-        <button class="icon-btn" id="muteBtn" title="Mute Audio">♪</button>
-        <button class="icon-btn" id="restartBtn" title="Restart">↻</button>
+        <button class="icon-btn" id="tutToggleBtn" title="Tutorial"><img src="assets/alpha2/ui/help.webp" alt="Help"></button>
+        <button class="icon-btn" id="muteBtn" title="Mute Audio"><img src="assets/alpha2/ui/music.webp" alt="Music"></button>
+        <button class="icon-btn" id="restartBtn" title="Restart"><img src="assets/alpha2/ui/restart.webp" alt="Restart"></button>
       </div>
     </div>
 
@@ -2529,7 +2534,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 
       document.getElementById('muteBtn').onclick = () => {
         muted = !muted;
-        document.getElementById('muteBtn').textContent = muted ? '✕' : '♪';
+        document.getElementById('muteBtn').innerHTML = muted ? '✕' : '<img src="assets/alpha2/ui/music.webp" alt="Music">';
       };
 
       document.getElementById('restartBtn').onclick = newGame;
