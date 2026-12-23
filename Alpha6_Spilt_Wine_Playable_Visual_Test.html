@@ -1361,16 +1361,16 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 
       <div class="bottom-controls">
         <div class="royal-slot" id="royalJ" onclick="toggleRoyal('J')">
-          <div class="royal-letter">J</div>
-          <div class="royal-meta"><strong>JACK</strong><span id="royalJSub">Empty</span></div>
+          <div class="royal-letter">✦</div>
+          <div class="royal-meta"><strong>PIERCE</strong><span id="royalJSub">Empty</span></div>
         </div>
         <div class="royal-slot" id="royalQ" onclick="toggleRoyal('Q')">
-          <div class="royal-letter">Q</div>
-          <div class="royal-meta"><strong>QUEEN</strong><span id="royalQSub">Empty</span></div>
+          <div class="royal-letter">✦</div>
+          <div class="royal-meta"><strong>LIFEBRINGER</strong><span id="royalQSub">Empty</span></div>
         </div>
         <div class="royal-slot" id="royalK" onclick="toggleRoyal('K')">
-          <div class="royal-letter">K</div>
-          <div class="royal-meta"><strong>KING</strong><span id="royalKSub">Empty</span></div>
+          <div class="royal-letter">✦</div>
+          <div class="royal-meta"><strong>EXECUTIONER</strong><span id="royalKSub">Empty</span></div>
         </div>
         <button class="bag-toggle-btn" id="bagToggleBtn" disabled>
           <span>BAG</span>
@@ -1553,7 +1553,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
         trait,
         maxHp: base,
         hp: base,
-        atk: base
+        atk: base,
+        creatureArt: CREATURE_ART[randInt(0, CREATURE_ART.length - 1)]
       };
     }
 
@@ -1565,6 +1566,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
         suit: '♦',
         baseVal: val,
         dmg: val,
+        weaponArt: WEAPON_ART[randInt(0, WEAPON_ART.length - 1)],
         dur: Math.max(2, Math.min(6, Math.round(val / 2) + 1))
       };
     }
@@ -1575,7 +1577,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
         id: nextId(),
         kind: 'potion',
         suit: '♥',
-        val
+        val,
+        potionArt: POTION_ART[randInt(0, POTION_ART.length - 1)]
       };
     }
 
@@ -2229,7 +2232,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
             ${card.trait === 'BRUTAL' ? `<span class="badge ${enraged ? 'badge-enraged' : 'badge-brutal'}">${enraged ? 'BRUTAL +2' : 'BRUTAL'}</span>` : ''}
           </div>
           <div class="card-bottom">
-            <span>HP ${card.hp}</span>
+            <span class="enemy-hp-live">HP ${card.hp}/${card.maxHp}</span>
             <span>ATK ${card.atk + (enraged ? 2 : 0)}</span>
           </div>
         `;
