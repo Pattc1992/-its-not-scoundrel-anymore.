@@ -1291,7 +1291,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
       .card { width:62px; height:88px; }
       .asset-card-art { max-height:100%; }
     }
-\n  </style>
+
+  </style>
 </head>
 <body>
   <div class="app-frame">
@@ -1596,9 +1597,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 
     function makeRoyal(rank) {
       const info = {
-        J: { rank: 'J', name: 'Jack', desc: '+4 Pierce' },
-        Q: { rank: 'Q', name: 'Queen', desc: '+6 Siphon' },
-        K: { rank: 'K', name: 'King', desc: '+8 DMG' }
+        J: { rank: 'J', name: 'Scroll of the Pierce', desc: '+4 Pierce' },
+        Q: { rank: 'Q', name: 'Scroll of the Lifebringer', desc: '+6 HP' },
+        K: { rank: 'K', name: 'Scroll of the Executioner', desc: '+8 DMG' }
       }[rank];
       const suits = ['♠', '♥', '♦', '♣'];
       const suit = suits[Math.floor(Math.random() * suits.length)];
