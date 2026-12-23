@@ -2264,16 +2264,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
           <div class="card-bottom"><span>+${card.val} HP</span></div>
         `;
       } else if (card.kind === 'royal') {
-        el.classList.add('special-card', 'court-card');
-        const suit = card.suit || '♥';
-        const redSuit = suit === '♥' || suit === '♦';
-        el.classList.toggle('red', redSuit);
-        el.innerHTML = `
-          <div class="court-index"><span>${card.rank}<br><span class="court-suit">${suit}</span></span><span>${card.rank}<br><span class="court-suit">${suit}</span></span></div>
-          <div class="court-frame">${courtCardArt(card.rank, suit)}</div>
-          <div class="court-name">${card.name || ({J:'JACK',Q:'QUEEN',K:'KING'}[card.rank])}</div>
-        `;
-        el.title = `${card.name || card.rank} of ${suit}`;
+        el.classList.add('special-card', 'scroll-card');
+        const scrollPath = ({J:'scroll-of-the-pierce',Q:'scroll-of-the-lifebringer',K:'scroll-of-the-executioner'})[card.rank];
+        el.innerHTML = '<div class="scroll-art-wrap">' + assetCard('cards/royal-scrolls/' + scrollPath, card.name || 'Royal Scroll', 'scroll-asset') + '</div>';
+        el.title = card.name || 'Royal Scroll';
       } else if (card.kind === 'joker') {
         el.classList.add('special-card', 'red');
         el.innerHTML = `
