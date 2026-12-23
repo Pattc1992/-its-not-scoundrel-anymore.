@@ -64,7 +64,8 @@ jobs:
           rm Spilt_Wine_Alpha2_Verified_Assets.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/alpha2 Spilt_Wine_Alpha2_Verified_Assets.zip
+          git add -A assets/alpha2
+          git add -u -- Spilt_Wine_Alpha2_Verified_Assets.zip
           if git diff --cached --quiet; then
             echo "No asset changes to commit."
             exit 0
