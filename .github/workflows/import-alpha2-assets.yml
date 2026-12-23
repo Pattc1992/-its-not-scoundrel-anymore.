@@ -5,7 +5,8 @@ on:
     branches:
       - alpha-2-development
     paths:
-      - Spilt_Wine_Alpha2_Verified_Assets.zip
+      - Spilt_Wine_Alpha2_Verified_Assets.part1
+      - Spilt_Wine_Alpha2_Verified_Assets.part2
   workflow_dispatch:
 
 permissions:
@@ -19,7 +20,7 @@ jobs:
       - name: Check out development branch
         uses: actions/checkout@v4
 
-      - name: Validate and extract asset pack
+      - name: Reassemble, validate and extract asset pack
         shell: bash
         run: |
           python3 - <<'PY'
@@ -27,13 +28,18 @@ jobs:
           from zipfile import ZipFile
           import shutil
 
+          first = Path("Spilt_Wine_Alpha2_Verified_Assets.part1")
+          second = Path("Spilt_Wine_Alpha2_Verified_Assets.part2")
           archive = Path("Spilt_Wine_Alpha2_Verified_Assets.zip")
-          if not archive.is_file():
-              raise SystemExit("Asset archive is missing.")
+          if not first.is_file() or not second.is_file():
+              raise SystemExit("Both transfer parts must be present.")
+          with archive.open("wb") as out:
+              for part in (first, second):
+                  with part.open("rb") as src:
+                      shutil.copyfileobj(src, out)
 
           destination = Path("assets/alpha2")
           destination.mkdir(parents=True, exist_ok=True)
-
           with ZipFile(archive) as z:
               bad = z.testzip()
               if bad:
@@ -52,20 +58,20 @@ jobs:
           files = [p for p in destination.rglob("*") if p.is_file()]
           if len(files) != 56:
               raise SystemExit(f"Expected 56 packaged files, extracted {len(files)}.")
-          manifest = destination / "asset-manifest.json"
-          if not manifest.is_file():
+          if not (destination / "asset-manifest.json").is_file():
               raise SystemExit("Asset manifest is missing.")
           print(f"Verified and extracted {len(files)} files into {destination}.")
           PY
 
-      - name: Remove staging archive and commit extracted assets
+      - name: Remove transfer parts and commit extracted assets
         shell: bash
         run: |
           rm Spilt_Wine_Alpha2_Verified_Assets.zip
+          rm Spilt_Wine_Alpha2_Verified_Assets.part1 Spilt_Wine_Alpha2_Verified_Assets.part2
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A assets/alpha2
-          git add -u -- Spilt_Wine_Alpha2_Verified_Assets.zip
+          git add -u -- Spilt_Wine_Alpha2_Verified_Assets.part1 Spilt_Wine_Alpha2_Verified_Assets.part2
           if git diff --cached --quiet; then
             echo "No asset changes to commit."
             exit 0
