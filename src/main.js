@@ -1,6 +1,10 @@
-import Phaser from 'phaser';
-import './style.css';
 import { BootScene } from './scenes/BootScene.js';
+
+const Phaser = window.Phaser;
+if (!Phaser) {
+  document.getElementById('game').textContent = 'Phaser could not be loaded. Check your internet connection and refresh.';
+  throw new Error('Phaser CDN did not load.');
+}
 
 const config = {
   type: Phaser.AUTO,
