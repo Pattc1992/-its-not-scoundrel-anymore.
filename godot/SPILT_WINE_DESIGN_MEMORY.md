@@ -20,7 +20,7 @@ This is the authoritative transfer of the user's established design decisions in
 
 ## Visual direction
 - Gothic dark-fantasy atmosphere with the approved green-and-gold UI language.
-- Use the approved background artwork supplied in the image assets as the game's background. Preserve that artwork; do not replace it with an invented table surface, baize, velvet, curtain or other texture treatment.
+- Use the approved background artwork supplied in the image assets as the game's background. Preserve that artwork; do not replace it with an invented table surface or alternate texture.
 - Preserve the approved card borders and card-slot treatments.
 - Use the approved individual creature, weapon, potion, special-card and royal-scroll artwork. Cards are bespoke game entities, not standard playing cards.
 - Never restore standard playing-card suits/ranks or generic Jack/Queen/King playing-card art.
