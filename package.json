@@ -4,15 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0",
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs dist",
     "check": "node scripts/check-project.mjs"
-  },
-  "dependencies": {
-    "phaser": "^3.90.0"
-  },
-  "devDependencies": {
-    "vite": "^6.4.1"
   }
 }
