@@ -1,19 +1,30 @@
 # Spilt Wine — Godot Android rebuild
 
-This is a clean Godot 4 project scaffold for the Android APK target.
+A clean Godot 4 rebuild targeting an installable Android APK.
 
 ## Open
 Open this folder (`godot/`) in Godot 4. The initial scene is `scenes/main.tscn`.
 
-## Assets
-The approved Alpha 2 artwork has been copied into `godot/assets/alpha2/` using the existing Git blobs. The original `assets/alpha2/` library remains untouched.
+## Current development status
+The project now contains an early native-Godot gameplay prototype with:
+- Portrait 720 × 1280 viewport and touch-sized controls.
+- Room / HP header, foe encounter reveal, reward draw, player weapon panel and Break Swing control.
+- Randomized enemy count, creature selection, tier, HP and attack values based on the encounter rules currently extracted from Alpha 6.
+- Enemy attack / counterattack resolution, weapon durability, scroll bonus effects, bag slot UI, potion and special-card outcomes.
+- Room progression and fifth-room treasure milestone handling.
 
-## Current status
-- Godot project structure and portrait viewport configured.
-- Existing approved image assets transferred into the Godot project.
-- A minimal startup scene displays the Spilt Wine tabletop image.
-- This is a foundation/import check, not the completed game and not yet an APK.
-- Gameplay systems still need to be rebuilt and tested.
+This is **not yet a finished or validated playable build**. It has not been opened in the Godot editor, run on a device, or exported as an APK. Some systems remain partial and must be checked against the complete Alpha 5 / Alpha 6 rules before being treated as authoritative.
 
-## Android export
-Install the Godot Android export templates and configure the Android SDK/JDK in Godot Editor before exporting an APK.
+## Artwork
+The approved card assets are copied under `assets/alpha2/`. The current script uses approved creature-card artwork for enemy buttons. The exact background image supplied separately by the user still needs to be imported into `assets/alpha2/`; do not substitute the old tavern-tabletop image or burgundy texture. The approved transparent green-and-gold interface reference is a layout target and still needs full integration as native transparent UI panels.
+
+## Remaining work before a test APK
+- Import the exact user-supplied game background and wire it to the scene.
+- Rebuild the supplied transparent interface accurately, including card borders, slot geometry, scrolls, durability shield and six bag slots.
+- Complete and verify weapon replacement, all potion and special-card interactions, scroll acquisition/consumption, treasure rewards and the full tutorial.
+- Audit every gameplay rule and probability against Alpha 5 / Alpha 6, including edge cases and room progression.
+- Add the music system and ensure Help / Restart behaviour is complete.
+- Run the project in Godot, resolve parser/runtime errors, test touch interaction, configure Android export templates / SDK, export an APK and install-test it.
+
+## Protected source
+All development remains on `godot-android`. Alpha 5, Alpha 6 and the original `assets/alpha2/` source library remain untouched.
