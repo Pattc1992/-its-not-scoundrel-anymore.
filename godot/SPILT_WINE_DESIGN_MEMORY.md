@@ -1,53 +1,82 @@
-# Spilt Wine — design memory transfer
+# Spilt Wine — Godot rebuild memory and acceptance specification
 
-This document transfers established project decisions into the Godot rebuild. It is not a substitute for a full rules audit of the previous builds.
+This is the authoritative transfer of the user's established design decisions into the clean Godot rebuild. It records requirements; it does not claim that every feature has been implemented.
 
-## Product direction
-- Project title: **Spilt Wine**.
-- End goal: installable Android APK.
-- Mobile-first, portrait layout, touch interactions.
-- Godot 4 is the selected engine for the rebuild.
-- New implementation is built from scratch; old Gemini HTML is a reference for established rules and behaviour only, not the new UI or architecture.
-- Keep the rebuild on the separate `godot-android` branch. Do not overwrite Alpha 5, Alpha 6, or the existing asset library.
+## Product and delivery
+- Game title everywhere: **Spilt Wine**.
+- End goal: a directly installable Android APK.
+- Engine: Godot 4.
+- Portrait, mobile-first layout with proper touch input and touch-sized controls.
+- Rebuild the implementation from scratch. Alpha 5 and Alpha 6 are references for extracting existing rules and interactions, not code/UI to inherit.
+- Work only on the separate `godot-android` branch. Do not overwrite Alpha 5, Alpha 6, the original asset library, or protected branches.
+- Preserve all approved artwork as individual source files.
+
+## Start and progression flow
+- The base game has no difficulty selector. Do not add one to the opening screen or gameplay UI.
+- Launch directly into the gameplay experience; the tutorial follows as the simple introductory guidance, then the main 20-room dungeon run.
+- Completing all 20 rooms unlocks the later **Ruthless** mode.
+- Ruthless is not part of the initial base-game implementation. Do not invent or implement Ruthless rules until the user specifies them.
+- Keep the game title consistently as Spilt Wine in menus, screens, labels and project presentation.
 
 ## Visual direction
-- Gothic, dark-fantasy presentation.
-- Green-and-gold UI treatment.
-- Worn burgundy velvet and the tavern tabletop with spilled wine are approved environmental artwork.
-- Use the approved custom creature, weapon, potion, special-card and scroll artwork.
-- These are game entities/cards, not standard playing cards. Do not bring back suits, ranks, or standard Jack/Queen/King playing-card art.
-- Keep the existing green-and-gold player/reward deck back and black/silver skull enemy deck back unchanged.
-- Creature art is the final no-printed-HP version. Render current HP dynamically in the game.
-- Use a clean, bold, readable sans-serif interface font. The image files named as font character sheets are visual references, not installable font files.
-- Do not substitute generic artwork, SVG stand-ins, sprite sheets, or collage art for the approved individual assets.
-- Keep original asset files intact.
+- Gothic dark-fantasy atmosphere with the approved green-and-gold UI language.
+- The card-table surface is a magician/casino-style **burgundy baize**: deep wine-red, matte, fine and dense fibres. It must read as a playing-card table surface, not a curtain.
+- Avoid curtain-like velvet, satin, glossy fabric, plush/fuzzy texture. Do not use the burgundy velvet reference as the main tabletop material.
+- Use the approved spilled-wine tavern tabletop artwork in the intended tabletop/environment treatment.
+- Preserve the approved card borders and card-slot treatments.
+- Use the approved individual creature, weapon, potion, special-card and royal-scroll artwork. Cards are bespoke game entities, not standard playing cards.
+- Never restore standard playing-card suits/ranks or generic Jack/Queen/King playing-card art.
+- Keep the existing green-and-gold player/reward deck back and black/silver skull enemy deck back exactly as approved; do not redesign them.
+- Creature artwork is the final version without baked-in HP. Current HP must be drawn dynamically by the game.
+- All other changing values (damage, durability, health, counters and similar gameplay values) must be live UI data, not baked into artwork.
+- Use a clean, bold, readable sans-serif interface font. The character-sheet images are visual references only, not installable font files.
+- Do not substitute generic artwork, SVG stand-ins, sprite sheets, collages or placeholder art for the approved individual assets.
+- Keep all original artwork files intact.
 
-## Interface and interaction constraints
-- Portrait, phone-first layout with usable touch targets.
-- Keep Help, Music, and Restart controls.
-- Remove the difficulty selector from the base game.
-- Tutorial presentation must stay simple, restrained, and unflashy; do not add elaborate tutorial animation.
-- Dynamic gameplay values must remain live text, not baked into images.
+## Interface and interaction requirements
+- Keep the **Help**, **Music toggle**, and **Restart** controls.
+- No difficulty selector in the base game.
+- Retain the approved borders, card slots, card presentation and dynamic gameplay-value display.
+- Touch interactions must work reliably on Android.
+- **No animations or animated transitions.** The user accepted the approved visual/UI direction except for animation; do not add animations, flashy effects, animated card movement or transitions.
+- The tutorial must remain simple, restrained and unflashy. Do not redesign it with elaborate effects or animations.
+- Do not reintroduce the old Scoundrel interface or old playing-card conventions.
 
-## Known gameplay progression constraints
-- Base game is the current scope.
-- Complete 20 rooms to unlock Ruthless.
-- Ruthless mode rules are deferred and are not to be invented in this rebuild stage.
-- Preserve the established combat, enemy behaviour, damage, weapon durability, counterattacks, rooms, treasure, rewards, inventory/bag and scroll ability interactions.
-- The bag/inventory has six slots.
-- The three named royal scrolls are Scroll of the Pierce, Scroll of the Lifebringer, and Scroll of the Executioner. Preserve their existing effects; verify exact effect rules from the previous implementation before coding them.
+## Gameplay systems to preserve
+The old builds are the source of truth for exact mechanics. Rebuild these systems cleanly in Godot:
+- Room/dungeon progression and the 20-room base run.
+- Enemy deck, enemy encounters and enemy behaviour.
+- Combat interactions, player/enemy health, attack/damage resolution and counterattacks.
+- Weapons, equipped weapon handling and durability.
+- Potions, healing and their individual effects.
+- Treasure and reward handling.
+- Six-slot bag/inventory.
+- Special cards and all established interactions.
+- The three named royal scrolls:
+  - Scroll of the Pierce
+  - Scroll of the Lifebringer
+  - Scroll of the Executioner
+- Help/tutorial, music toggle and restart behaviour.
 
-## Rules fidelity
-The prior Alpha 5/Alpha 6 builds are references for rule extraction only. Before implementing a mechanic, inspect the source and record its exact current rule, edge cases and interaction sequence in a dedicated rules specification. Where the prior source is ambiguous, flag it for user confirmation instead of guessing.
+Do not rebalance, add, remove or reinterpret mechanics while transferring them. Inspect Alpha 5/Alpha 6 and record exact values, triggers, order of operations, edge cases and UI interactions in a separate rules specification before implementing each system. If source builds conflict or a rule is unclear, flag it for the user instead of guessing.
 
-## Import inventory
-All image files listed in `assets/alpha2/asset-manifest.json` are copied into `godot/assets/alpha2/`, preserving their relative paths. This includes:
-- Weapons, potions, royal scrolls and special cards.
-- Thirteen individual creature images.
+## Asset import
+All 59 files listed in the source `assets/alpha2/asset-manifest.json` were copied into `godot/assets/alpha2/` with relative paths preserved. The original source library remains in place. This includes:
+- Individual weapon and potion cards.
+- Three royal scroll cards and special cards.
+- Thirteen individual creature artworks.
 - Player and enemy deck backs.
-- Spilled-wine tabletop and burgundy velvet environment textures.
-- UI controls and green/gold layout reference images.
-- Typography character-sheet reference images (reference only, not font files).
+- Spilled-wine tabletop and burgundy velvet reference texture.
+- UI icons and layout/reference images.
+- Typography character-sheet reference images.
 
-## Validation status
-This branch currently contains a Godot project scaffold and local asset import. It has not yet been opened in the Godot editor, run on an Android device, or exported as an APK. Do not describe it as playable or APK-ready until those checks have actually passed.
+## Implementation and validation rules
+- Keep game logic, presentation and data definitions separated in the new Godot project.
+- Build reusable card/entity scenes and data-driven definitions; don't encode game rules inside artwork.
+- No animations.
+- Do not call the project playable until it has been opened and run in Godot and tested on an Android device.
+- Do not call an APK ready until an actual APK has been exported and installed/tested.
+- Distinguish clearly between scaffolded, implemented, syntax-checked, editor-tested, device-tested and user-approved work.
+
+## Current status
+The current branch has a Godot project scaffold, a minimal static startup scene, and the 59 approved asset files imported locally. The design memory is recorded here. Gameplay systems, the finished interface, tutorial flow, Android export configuration and device testing are still outstanding.
