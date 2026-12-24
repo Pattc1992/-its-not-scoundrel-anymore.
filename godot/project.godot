@@ -1,0 +1,20 @@
+; Spilt Wine — Godot Android rebuild
+; Initial project scaffold. Target: portrait Android.
+config_version=5
+
+[application]
+config/name="Spilt Wine"
+run/main_scene="res://scenes/main.tscn"
+
+[display]
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/window_width_override=720
+window/size/window_height_override=1280
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[rendering]
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/default_filters/use_nearest_mipmap_filter=false
