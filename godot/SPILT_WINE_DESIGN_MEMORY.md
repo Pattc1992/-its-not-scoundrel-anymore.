@@ -44,6 +44,7 @@ This is the authoritative transfer of the user's established design decisions in
 The old builds are the source of truth for exact mechanics. Rebuild these systems cleanly in Godot:
 - Room/dungeon progression and the 20-room base run.
 - Enemy deck, enemy encounters and enemy behaviour.
+- Enemy encounters must produce randomized outcomes rather than a fixed, repeated sequence. Randomize encounter selection/outcomes within the established game rules; inspect Alpha 5/Alpha 6 for the exact draw order, eligible enemies, count ranges, probabilities and room-scaling rules before implementation. Do not invent balancing values or randomization rules where the source builds do not specify them.
 - Combat interactions, player/enemy health, attack/damage resolution and counterattacks.
 - Weapons, equipped weapon handling and durability.
 - Potions, healing and their individual effects.
