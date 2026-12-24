@@ -326,6 +326,11 @@ func _toggle_break() -> void:
 
 func _advance_room() -> void:
 	if phase == "treasure":
+		if room >= 20:
+			phase = "complete"
+			log_text = "All 20 rooms cleared. Ruthless mode unlocks in a future update."
+			_refresh()
+			return
 		room += 1
 		phase = "foes"
 		enemies.clear()
