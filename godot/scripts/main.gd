@@ -40,6 +40,8 @@ var message_label: Label
 var break_button: Button
 var draw_button: Button
 var break_armed := false
+var draw_foes_button: Button
+var reward_button: Button
 
 func _ready() -> void:
 	rng.randomize()
@@ -292,6 +294,22 @@ func _toggle_break() -> void:
 	log_text = "Break Swing armed." if break_armed else "Break Swing cancelled."
 	_refresh()
 
+func _advance_room() -> void:
+	if phase != "room_clear":
+		return
+	if room >= 20:
+		phase = "complete"
+		log_text = "All 20 rooms cleared. Ruthless mode unlocks in a future update."
+	else:
+		room += 1
+		phase = "foes"
+		enemies.clear()
+		room_item.clear()
+		initial_enemy_count = 0
+		kills = 0
+		log_text = "Room %d. Draw the foes." % room
+	_refresh()
+
 func _restart() -> void:
 	room = 1
 	hp = 50
@@ -319,29 +337,32 @@ func _refresh() -> void:
 	room_label.text = "ROOM %d" % room
 	hp_label.text = "♥ %d / %d" % [hp, max_hp]
 	message_label.text = log_text
-	draw_button.text = "DRAW FOES" if phase == "foes" else ("DRAW REWARD" if phase == "draw" else ("RESTART RUN" if phase == "gameover" else "FOES REVEALED"))
-	draw_button.disabled = phase not in ["foes", "gameover"]
-	if phase == "gameover":
-		draw_button.pressed.disconnect(_draw_foes)
-		draw_button.pressed.connect(_restart)
+	draw_foes_button.text = "DRAW FOES" if phase == "foes" else "FOES REVEALED"
+	draw_foes_button.disabled = phase != "foes"
+	reward_button.text = "DRAW REWARD" if phase == "draw" else "REWARD DRAWN"
+	reward_button.disabled = phase != "draw"
 	for child in enemy_row.get_children():
 		child.queue_free()
 	for i in range(enemies.size()):
 		var foe: Dictionary = enemies[i]
-		var button := _button("%s\nHP %d / %d\nATK %d" % [foe.name, foe.hp, foe.max_hp, foe.atk], _attack.bind(i))
+		var button := _button("%s\\nHP %d / %d\\nATK %d" % [foe.name, foe.hp, foe.max_hp, foe.atk], _attack.bind(i))
 		button.custom_minimum_size = Vector2(105, 150)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		enemy_row.add_child(button)
 	for child in draw_row.get_children():
 		child.queue_free()
-	if not room_item.is_empty():
-		draw_row.add_child(_button("POTION\n+%d HP" % room_item.value, func(): _claim_potion()))
-	elif not weapon.is_empty():
-		draw_row.add_child(_button("WEAPON\n%d DMG" % weapon.value, func(): _set_message("Weapon equipped. Durability %d." % weapon.dur)))
+	if not room_item.is_empty() and room_item.get("kind") == "potion":
+		draw_row.add_child(_button("POTION\\n+%d HP" % room_item.value, _claim_potion))
+	if phase == "room_clear":
+		draw_row.add_child(_button("NEXT ROOM", _advance_room))
+	elif phase == "complete":
+		draw_row.add_child(_button("RUN COMPLETE", func(): _set_message("You completed the base 20-room run.")))
+	for child in weapon_slot.get_children():
+		child.queue_free()
 	var weapon_label := _label("UNARMED — FISTS: 2 DMG" if weapon.is_empty() else "WEAPON — %d DMG  |  DURABILITY %d" % [weapon.value, weapon.dur], 16)
 	weapon_slot.add_child(weapon_label)
 	break_button.disabled = weapon.is_empty() or int(weapon.dur) != 1 or phase != "combat"
-	break_button.text = "BREAK SWING\nARMED" if break_armed else "BREAK SWING"
+	break_button.text = "BREAK SWING\\nARMED" if break_armed else "BREAK SWING"
 
 func _claim_potion() -> void:
 	if room_item.is_empty() or room_item.kind != "potion":
