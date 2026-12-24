@@ -3,7 +3,7 @@ extends Control
 # Spilt Wine — first playable combat prototype.
 # Native controls are drawn over the approved background. No transitions or animations.
 
-const BG_PATH := "res://assets/alpha2/environment/spilt-wine-background.webp"
+const BG_PATH := "res://assets/alpha2/environment/tavern-tabletop-spilled-wine.webp" # Temporary fallback only; replace with the exact user-supplied background asset when imported.
 const ENEMY_ART := [
 	"bat.webp", "snakes.webp", "wolf.webp", "cave-crawler.webp",
 	"goblin.webp", "raven.webp", "ghoul.webp", "spider.webp",
@@ -42,6 +42,13 @@ var draw_button: Button
 var break_armed := false
 var draw_foes_button: Button
 var reward_button: Button
+var bag_weapons: Array = [null, null]
+var bag_items: Array = [null, null, null, null]
+var royal_scrolls: Dictionary = {"J": null, "Q": null, "K": null}
+var armed_scroll := ""
+var used_potion_this_room := false
+var bag_grid: GridContainer
+var scroll_buttons: Dictionary = {}
 
 func _ready() -> void:
 	rng.randomize()
@@ -121,15 +128,19 @@ func _build_interface() -> void:
 	lower.add_theme_constant_override("separation", 8)
 	table.add_child(lower)
 	for rank in ["J", "Q", "K"]:
-		var scroll_button := _button("SCROLL " + rank, func(): _set_message("Royal scrolls will be connected after their full rules are transferred."))
+		var scroll_button := _button("SCROLL " + rank, _toggle_scroll.bind(rank))
 		scroll_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		lower.add_child(scroll_button)
+		scroll_buttons[rank] = scroll_button
 	break_button = _button("BREAK\nSWING", _toggle_break)
 	lower.add_child(break_button)
 
 	var bag := _section(page, "BAG", "0 / 6 SLOTS")
-	var bag_text := _label("Your six inventory slots will appear here.", 14)
-	bag.add_child(bag_text)
+	bag_grid = GridContainer.new()
+	bag_grid.columns = 3
+	bag_grid.add_theme_constant_override("h_separation", 6)
+	bag_grid.add_theme_constant_override("v_separation", 6)
+	bag.add_child(bag_grid)
 
 	message_label = _label(log_text, 16)
 	message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -211,6 +222,7 @@ func _draw_foes() -> void:
 		enemies.append({"name": art.get_basename().replace("-", " ").capitalize(), "art": art, "hp": value, "max_hp": value, "atk": value, "tier": tier, "trait": ("IRON" if suit == "♠" else "BRUTAL") if tier == "medium" else "", "suit": suit})
 	initial_enemy_count = count
 	kills = 0
+	used_potion_this_room = false
 	phase = "draw"
 	log_text = "%d foe(s) appeared. Draw a room reward." % count
 	_refresh()
@@ -253,6 +265,18 @@ func _attack(index: int) -> void:
 		return
 	var foe: Dictionary = enemies[index]
 	var damage := 2 if weapon.is_empty() else int(weapon.value)
+	var pierce := false
+	var heal_bonus := 0
+	if armed_scroll != "" and not royal_scrolls[armed_scroll].is_empty():
+		if armed_scroll == "J":
+			damage += 4
+			pierce = true
+		elif armed_scroll == "Q":
+			heal_bonus = 6
+		elif armed_scroll == "K":
+			damage += 8
+		royal_scrolls[armed_scroll] = null
+		armed_scroll = ""
 	var shattered := false
 	if break_armed and not weapon.is_empty() and int(weapon.dur) == 1:
 		damage = int(weapon.value)
@@ -264,9 +288,11 @@ func _attack(index: int) -> void:
 		if int(weapon.dur) <= 0:
 			weapon.clear()
 			shattered = true
-	if foe.trait == "IRON":
+	if foe.trait == "IRON" and not pierce:
 		damage = maxi(1, damage - 2)
 	foe.hp = int(foe.hp) - damage
+	if heal_bonus > 0:
+		hp = mini(max_hp, hp + heal_bonus)
 	if int(foe.hp) <= 0:
 		enemies.remove_at(index)
 		kills += 1
@@ -283,8 +309,13 @@ func _attack(index: int) -> void:
 	elif shattered:
 		log_text += " Your weapon shattered."
 	if enemies.is_empty() or kills >= (1 if initial_enemy_count <= 1 else 2):
-		phase = "room_clear"
-		log_text += " Room cleared."
+		_auto_loot()
+		if room % 5 == 0:
+			phase = "treasure"
+			log_text += " Treasure room! Claim your reward."
+		else:
+			phase = "room_clear"
+			log_text += " Room cleared."
 	_refresh()
 
 func _toggle_break() -> void:
@@ -295,6 +326,16 @@ func _toggle_break() -> void:
 	_refresh()
 
 func _advance_room() -> void:
+	if phase == "treasure":
+		room += 1
+		phase = "foes"
+		enemies.clear()
+		room_item.clear()
+		initial_enemy_count = 0
+		kills = 0
+		log_text = "Treasure claimed. Room %d begins." % room
+		_refresh()
+		return
 	if phase != "room_clear":
 		return
 	if room >= 20:
@@ -322,6 +363,35 @@ func _restart() -> void:
 	initial_enemy_count = 0
 	break_armed = false
 	log_text = "New run. Tap the Foes deck."
+	_refresh()
+
+func _auto_loot() -> void:
+	if not room_item.is_empty():
+		if room_item.get("kind") == "weapon":
+			var wi := bag_weapons.find(null)
+			if wi >= 0:
+				bag_weapons[wi] = room_item.duplicate(true)
+		else:
+			var ii := bag_items.find(null)
+			if ii >= 0:
+				bag_items[ii] = room_item.duplicate(true)
+		room_item.clear()
+	if room % 5 == 0:
+		var ranks := ["J", "Q", "K"]
+		var rank: String = ranks[rng.randi_range(0, 2)]
+		var w := _make_weapon(rng.randi_range(6 + mini(3, int(room / 10)), 11))
+		if bag_weapons.find(null) >= 0:
+			bag_weapons[bag_weapons.find(null)] = w
+		royal_scrolls[rank] = {"name": {"J":"Scroll of the Pierce","Q":"Scroll of the Lifebringer","K":"Scroll of the Executioner"}[rank]}
+		var potion := {"kind":"potion","value":rng.randi_range(7,13)}
+		if bag_items.find(null) >= 0:
+			bag_items[bag_items.find(null)] = potion
+
+func _toggle_scroll(rank: String) -> void:
+	if royal_scrolls[rank] == null:
+		return
+	armed_scroll = "" if armed_scroll == rank else rank
+	log_text = "Scroll %s armed for your next attack." % rank if armed_scroll != "" else "Scroll disarmed."
 	_refresh()
 
 func _show_help() -> void:
@@ -353,6 +423,8 @@ func _refresh() -> void:
 		child.queue_free()
 	if not room_item.is_empty() and room_item.get("kind") == "potion":
 		draw_row.add_child(_button("POTION\\n+%d HP" % room_item.value, _claim_potion))
+	elif phase == "treasure":
+		draw_row.add_child(_button("TREASURE\\nNEXT ROOM", _advance_room))
 	if phase == "room_clear":
 		draw_row.add_child(_button("NEXT ROOM", _advance_room))
 	elif phase == "complete":
@@ -361,13 +433,73 @@ func _refresh() -> void:
 		child.queue_free()
 	var weapon_label := _label("UNARMED — FISTS: 2 DMG" if weapon.is_empty() else "WEAPON — %d DMG  |  DURABILITY %d" % [weapon.value, weapon.dur], 16)
 	weapon_slot.add_child(weapon_label)
+	for rank in ["J", "Q", "K"]:
+		scroll_buttons[rank].disabled = royal_scrolls[rank] == null
+		scroll_buttons[rank].text = ("▶ " if armed_scroll == rank else "") + (rank + " — READY" if royal_scrolls[rank] != null else rank + " — EMPTY")
+	for child in bag_grid.get_children():
+		child.queue_free()
+	for i in range(6):
+		var slot_button: Button
+		if i < 2:
+			var item = bag_weapons[i]
+			slot_button = _button("WEAPON\\nEMPTY" if item == null else "WEAPON\\n%d DMG" % item.value, _equip_bag_weapon.bind(i))
+		else:
+			var item = bag_items[i - 2]
+			slot_button = _button("ITEM\\nEMPTY" if item == null else str(item.get("kind","ITEM")).to_upper() + "\\nUSE", _use_bag_item.bind(i - 2))
+		slot_button.custom_minimum_size = Vector2(88, 68)
+		bag_grid.add_child(slot_button)
 	break_button.disabled = weapon.is_empty() or int(weapon.dur) != 1 or phase != "combat"
 	break_button.text = "BREAK SWING\\nARMED" if break_armed else "BREAK SWING"
 
 func _claim_potion() -> void:
 	if room_item.is_empty() or room_item.kind != "potion":
 		return
-	hp = mini(max_hp, hp + int(room_item.value))
-	log_text = "Potion used. HP restored."
-	room_item.clear()
+	if used_potion_this_room:
+		var slot := bag_items.find(null)
+		if slot >= 0:
+			bag_items[slot] = room_item.duplicate(true)
+			log_text = "Potion limit reached. Stashed in Bag."
+			room_item.clear()
+		else:
+			log_text = "Bag item slots are full."
+	else:
+		hp = mini(max_hp, hp + int(room_item.value))
+		used_potion_this_room = true
+		log_text = "Potion used. HP restored."
+		room_item.clear()
+	_refresh()
+
+func _equip_bag_weapon(index: int) -> void:
+	if index < 0 or index >= bag_weapons.size() or bag_weapons[index] == null:
+		return
+	var old = weapon
+	weapon = bag_weapons[index]
+	bag_weapons[index] = old if not old.is_empty() else null
+	break_armed = false
+	log_text = "Swapped weapon from Bag."
+	_refresh()
+
+func _use_bag_item(index: int) -> void:
+	if index < 0 or index >= bag_items.size() or bag_items[index] == null:
+		return
+	var item: Dictionary = bag_items[index]
+	match item.get("kind",""):
+		"potion":
+			hp = mini(max_hp, hp + int(item.value))
+			log_text = "Bag potion used."
+		"ace":
+			hp = mini(max_hp, hp + 10)
+			log_text = "Red Ace: +10 HP."
+		"mystery":
+			if rng.randf() < 0.5:
+				hp = mini(max_hp, hp + 7)
+				log_text = "Mystery blessed tonic: +7 HP."
+			else:
+				hp = maxi(1, hp - 4)
+				log_text = "Mystery cursed trap: -4 HP."
+		"joker":
+			max_hp = maxi(max_hp, 60)
+			hp = mini(60, hp + 10)
+			log_text = "Joker: maximum HP raised to 60 and +10 HP."
+		bag_items[index] = null
 	_refresh()
