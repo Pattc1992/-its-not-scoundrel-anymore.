@@ -432,6 +432,8 @@ func _refresh() -> void:
 		child.queue_free()
 	if not room_item.is_empty() and room_item.get("kind") == "potion":
 		draw_row.add_child(_button("POTION\\n+%d HP" % room_item.value, _claim_potion))
+	elif not room_item.is_empty():
+		draw_row.add_child(_button(str(room_item.get("kind","ITEM")).to_upper(), _claim_special_item))
 	elif phase == "treasure":
 		draw_row.add_child(_button("TREASURE\\nNEXT ROOM", _advance_room))
 	if phase == "room_clear":
@@ -450,15 +452,36 @@ func _refresh() -> void:
 	for i in range(6):
 		var slot_button: Button
 		if i < 2:
-			var item = bag_weapons[i]
-			slot_button = _button("WEAPON\\nEMPTY" if item == null else "WEAPON\\n%d DMG" % item.value, _equip_bag_weapon.bind(i))
+			var weapon_item = bag_weapons[i]
+			slot_button = _button("WEAPON\\nEMPTY" if weapon_item == null else "WEAPON\\n%d DMG" % weapon_item.value, _equip_bag_weapon.bind(i))
 		else:
-			var item = bag_items[i - 2]
-			slot_button = _button("ITEM\\nEMPTY" if item == null else str(item.get("kind","ITEM")).to_upper() + "\\nUSE", _use_bag_item.bind(i - 2))
+			var bag_item = bag_items[i - 2]
+			slot_button = _button("ITEM\\nEMPTY" if bag_item == null else str(bag_item.get("kind","ITEM")).to_upper() + "\\nUSE", _use_bag_item.bind(i - 2))
 		slot_button.custom_minimum_size = Vector2(88, 68)
 		bag_grid.add_child(slot_button)
 	break_button.disabled = weapon.is_empty() or int(weapon.dur) != 1 or phase != "combat"
 	break_button.text = "BREAK SWING\\nARMED" if break_armed else "BREAK SWING"
+
+func _claim_special_item() -> void:
+	if room_item.is_empty():
+		return
+	var kind: String = str(room_item.get("kind", ""))
+	if kind == "ace":
+		hp = mini(max_hp, hp + 10)
+		log_text = "Red Ace: +10 HP."
+	elif kind == "joker":
+		max_hp = maxi(max_hp, 60)
+		hp = mini(60, hp + 10)
+		log_text = "Joker: maximum HP raised to 60 and +10 HP."
+	elif kind == "mystery":
+		if rng.randf() < 0.5:
+			hp = mini(max_hp, hp + 7)
+			log_text = "Mystery blessed tonic: +7 HP."
+		else:
+			hp = maxi(1, hp - 4)
+			log_text = "Mystery cursed trap: -4 HP."
+	room_item.clear()
+	_refresh()
 
 func _claim_potion() -> void:
 	if room_item.is_empty() or room_item.kind != "potion":
