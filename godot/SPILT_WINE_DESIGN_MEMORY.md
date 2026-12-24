@@ -20,9 +20,7 @@ This is the authoritative transfer of the user's established design decisions in
 
 ## Visual direction
 - Gothic dark-fantasy atmosphere with the approved green-and-gold UI language.
-- The card-table surface is a magician/casino-style **burgundy baize**: deep wine-red, matte, fine and dense fibres. It must read as a playing-card table surface, not a curtain.
-- Avoid curtain-like velvet, satin, glossy fabric, plush/fuzzy texture. Do not use the burgundy velvet reference as the main tabletop material.
-- Use the approved spilled-wine tavern tabletop artwork in the intended tabletop/environment treatment.
+- Use the approved background artwork supplied in the image assets as the game's background. Preserve that artwork; do not replace it with an invented table surface, baize, velvet, curtain or other texture treatment.
 - Preserve the approved card borders and card-slot treatments.
 - Use the approved individual creature, weapon, potion, special-card and royal-scroll artwork. Cards are bespoke game entities, not standard playing cards.
 - Never restore standard playing-card suits/ranks or generic Jack/Queen/King playing-card art.
@@ -66,7 +64,7 @@ All 59 files listed in the source `assets/alpha2/asset-manifest.json` were copie
 - Three royal scroll cards and special cards.
 - Thirteen individual creature artworks.
 - Player and enemy deck backs.
-- Spilled-wine tabletop and burgundy velvet reference texture.
+- Approved game background artwork and other environment/reference images.
 - UI icons and layout/reference images.
 - Typography character-sheet reference images.
 
