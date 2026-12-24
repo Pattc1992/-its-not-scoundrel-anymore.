@@ -3,7 +3,7 @@ extends Control
 # Spilt Wine — first playable combat prototype.
 # Native controls are drawn over the approved background. No transitions or animations.
 
-const BG_PATH := "res://assets/alpha2/environment/tavern-tabletop-spilled-wine.webp" # Temporary fallback only; replace with the exact user-supplied background asset when imported.
+const BG_PATH := "" # The user-supplied game background must be imported as its own asset before use.
 const ENEMY_ART := [
 	"bat.webp", "snakes.webp", "wolf.webp", "cave-crawler.webp",
 	"goblin.webp", "raven.webp", "ghoul.webp", "spider.webp",
@@ -148,7 +148,7 @@ func _build_interface() -> void:
 func _section(parent: Node, title: String, right: String) -> VBoxContainer:
 	var panel := PanelContainer.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.055, 0.045, 0.035, 0.76)
+	style.bg_color = Color(0.055, 0.045, 0.035, 0.16)
 	style.border_color = GOLD
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(9)
@@ -417,6 +417,11 @@ func _refresh() -> void:
 		var button := _button("%s\\nHP %d / %d\\nATK %d" % [foe.name, foe.hp, foe.max_hp, foe.atk], _attack.bind(i))
 		button.custom_minimum_size = Vector2(105, 150)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var enemy_texture_path := "res://assets/alpha2/cards/enemies/" + str(foe.art)
+		if ResourceLoader.exists(enemy_texture_path):
+			button.icon = load(enemy_texture_path)
+			button.expand_icon = true
+			button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		enemy_row.add_child(button)
 	for child in draw_row.get_children():
 		child.queue_free()
