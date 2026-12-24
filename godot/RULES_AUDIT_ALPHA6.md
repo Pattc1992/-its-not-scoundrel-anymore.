@@ -93,3 +93,16 @@ This document records mechanics read directly from `Alpha6_Spilt_Wine_Playable_V
 - This rules extraction is not a test report.
 - Godot is not installed in the current execution environment, so this project has not been parsed or run here.
 - No Android APK has been exported or installed.
+
+## Alpha 5 cross-check
+A targeted comparison of the core generator and progression functions in `Alpha5_Spilt_Wine_Gothic_Overhaul.html` against Alpha 6 confirms the same:
+- Initial player values and 2-weapon / 4-item bag structure.
+- Room 1 and Room 2 encounter counts and value ranges.
+- Random 1–3 encounters from Room 3 onward.
+- Easy/medium room-scaling probability.
+- Player reward probabilities and value ranges.
+- Weapon durability formula.
+- Kill threshold, IRON/BRUTAL traits, combat resolution and royal numeric effects.
+- Fifth-room vault milestones and reward value ranges.
+
+The visible evolution between these versions includes the bespoke creature-art data in Alpha 6 and the explicit royal-scroll naming used in the current approved design. Alpha 5's royal metadata still uses the older Jack/Queen/King labels, while Alpha 6 names them Scroll of the Pierce, Scroll of the Lifebringer and Scroll of the Executioner. The rebuild must use the approved scroll names, not revert to old court-card labels. This comparison is targeted to the mechanics listed above, not a full line-by-line audit of every UI callback.
