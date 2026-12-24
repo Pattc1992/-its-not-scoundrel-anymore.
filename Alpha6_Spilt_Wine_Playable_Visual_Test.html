@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Spilt Wine — Alpha 6 Visual Test</title>
+  <title>Spilt Wine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    .title { font-family: 'Cinzel', Georgia, serif; font-size:17px; letter-spacing:1.2px; }
+    .header-left { flex:1; }
+
     :root {
       --velvet-dark: #1d0409;
       --velvet-mid: #3a0b14;
@@ -1258,7 +1261,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
     .app-frame {
       background:
         linear-gradient(rgba(16,8,6,.58),rgba(16,8,6,.70)),
-        url("assets/alpha2/environment/tavern-tabletop-spilled-wine.webp") center center / cover no-repeat;
+        url("https://raw.githubusercontent.com/Pattc1992/-its-not-scoundrel-anymore./alpha-2-development/assets/alpha2/environment/tavern-tabletop-spilled-wine.webp") center center / cover no-repeat;
       border-color:rgba(194,164,93,.72);
       box-shadow:inset 0 0 34px rgba(0,0,0,.58),0 10px 34px rgba(0,0,0,.5);
     }
@@ -1304,16 +1307,16 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
     <!-- HEADER -->
     <div class="header">
       <div class="header-left">
-        <div class="title">It's Not Scoundrel Anymore</div>
+        <div class="title">Spilt Wine</div>
         <div class="stats-row">
           <div class="pill" id="roomPill">ROOM 1</div>
           <div class="pill hp-pill" id="hpPill">HP 50/50</div>
         </div>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" id="tutToggleBtn" title="Tutorial"><img src="assets/alpha2/ui/help.webp" alt="Help"></button>
-        <button class="icon-btn" id="muteBtn" title="Mute Audio"><img src="assets/alpha2/ui/music.webp" alt="Music"></button>
-        <button class="icon-btn" id="restartBtn" title="Restart"><img src="assets/alpha2/ui/restart.webp" alt="Restart"></button>
+        <button class="icon-btn" id="tutToggleBtn" title="Tutorial"><img src="https://raw.githubusercontent.com/Pattc1992/-its-not-scoundrel-anymore./alpha-2-development/assets/alpha2/ui/help.webp" alt="Help"></button>
+        <button class="icon-btn" id="muteBtn" title="Mute Audio"><img src="https://raw.githubusercontent.com/Pattc1992/-its-not-scoundrel-anymore./alpha-2-development/assets/alpha2/ui/music.webp" alt="Music"></button>
+        <button class="icon-btn" id="restartBtn" title="Restart"><img src="https://raw.githubusercontent.com/Pattc1992/-its-not-scoundrel-anymore./alpha-2-development/assets/alpha2/ui/restart.webp" alt="Restart"></button>
       </div>
     </div>
 
@@ -2187,7 +2190,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 
 
     // ---------- ACTIVE ALPHA 6 ASSET RENDERER ----------
-    const ALPHA2_ASSET = 'assets/alpha2/';
+    const ALPHA2_ASSET = 'https://raw.githubusercontent.com/Pattc1992/-its-not-scoundrel-anymore./alpha-2-development/assets/alpha2/';
     const CREATURE_ART = ['bat','snakes','wolf','cave-crawler','goblin','raven','ghoul','spider','gargoyle','fiend','headless-horseman','queen-of-death','devil'];
     const WEAPON_ART = ['rock','wooden-club','hatchet','mace','short-sword','longsword','twin-daggers','battleaxe','sword-and-shield'];
     const POTION_ART = ['faint-tonic','mossy-tincture','ruby-elixir','amber-draught','sapphire-philtre','violet-remedy','rose-gold-reserve'];
@@ -2528,7 +2531,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 
       document.getElementById('muteBtn').onclick = () => {
         muted = !muted;
-        document.getElementById('muteBtn').innerHTML = muted ? '✕' : '<img src="assets/alpha2/ui/music.webp" alt="Music">';
+        document.getElementById('muteBtn').innerHTML = muted ? '✕' : '<img src="https://raw.githubusercontent.com/Pattc1992/-its-not-scoundrel-anymore./alpha-2-development/assets/alpha2/ui/music.webp" alt="Music">';
       };
 
       document.getElementById('restartBtn').onclick = newGame;
