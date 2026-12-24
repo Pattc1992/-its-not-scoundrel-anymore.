@@ -135,7 +135,7 @@ func _build_interface() -> void:
 	message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	page.add_child(message_label)
 
-func _section(parent: Node, title: String, right: String) -> PanelContainer:
+func _section(parent: Node, title: String, right: String) -> VBoxContainer:
 	var panel := PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.055, 0.045, 0.035, 0.76)
@@ -156,7 +156,7 @@ func _section(parent: Node, title: String, right: String) -> PanelContainer:
 	headings.add_child(_label(title, 19))
 	headings.add_spacer(false)
 	headings.add_child(_label(right, 11))
-	return panel
+	return col
 
 func _style_slot(panel: PanelContainer) -> void:
 	var style := StyleBoxFlat.new()
