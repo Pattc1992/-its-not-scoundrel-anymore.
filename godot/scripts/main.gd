@@ -38,7 +38,6 @@ var hp_label: Label
 var room_label: Label
 var message_label: Label
 var break_button: Button
-var draw_button: Button
 var break_armed := false
 var draw_foes_button: Button
 var reward_button: Button
@@ -106,16 +105,16 @@ func _build_interface() -> void:
 	enemy_row.add_theme_constant_override("separation", 8)
 	foes_panel.add_child(enemy_row)
 
-	draw_button = _button("DRAW FOES", _draw_foes)
-	foes_panel.add_child(draw_button)
+	draw_foes_button = _button("DRAW FOES", _draw_foes)
+	foes_panel.add_child(draw_foes_button)
 
 	var draw_panel := _section(page, "THE DRAW", "ROOM REWARD")
 	draw_row = HBoxContainer.new()
 	draw_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	draw_row.add_theme_constant_override("separation", 8)
 	draw_panel.add_child(draw_row)
-	var draw_card := _button("DRAW", _draw_reward)
-	draw_panel.add_child(draw_card)
+	reward_button = _button("DRAW", _draw_reward)
+	draw_panel.add_child(reward_button)
 
 	var table := _section(page, "YOUR TABLE", "FOES DEFEATED")
 	var weapon_title := _label("WEAPON", 18)
